@@ -1,6 +1,7 @@
 钻井业务查询流程
 
-网页文字                              语音转写
+网页文字                         最终语音转写与纠错
+                                 详见 asr-correction.txt
    |                                    |
    v                                    v
 realtime._run_text()          POST /internal/agent/prepare-turn

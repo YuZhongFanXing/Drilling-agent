@@ -2,7 +2,21 @@
 
 钻井语音 Agent 的业务查询源码摘录。网页文字与语音转写共用 backend 的查询入口，按井身份、时间和数据口径，在 MQTT 快照、EISC 井记录和知识库之间选择。仓库以源码阅读和链路说明为用途。完整运行需要原项目的 backend、Pipecat、MiMo Code 以及相应数据服务和配置。
 
-[TXT 查询总图与分支示例](docs/query-flow.txt) · [邻井密度三步查询联调样例](docs/eisc-neighbor-density.txt)
+[TXT 查询总图与分支示例](docs/query-flow.txt) · [邻井密度三步查询联调样例](docs/eisc-neighbor-density.txt) · [语音术语与井名纠错 TXT 流程图](docs/asr-correction.txt)
+
+## 语音识别后的术语与井名纠错
+
+Pipecat 对最终转写执行本地纠错，再把纠正后的文本和待确认的井名交给业务查询入口。运行时使用预先生成的领域术语表和井名表，纠错不需要调用大模型。
+
+| 环节 | 实现 |
+| --- | --- |
+| 术语词表构建 | `build_speech_terms.py` 合并客户钻井词表、人工补词和审定后的候选。MQTT 显示名、报警名、报文字段进入候选供审定。运行时对整词近音匹配检查阈值和词界，可配置加分与排除短语。例如「死纂」可纠为「司钻」，「转压成型」可以配置为保留。 |
+| 井名词表构建 | `build_well_lexicon.py` 从 Excel 的井名列或 JSON 数组导入，按配置清洗空白、符号和备注，剔除删除、测试或多井混填条目，去重后生成登记井名表。 |
+| 井名候选与改写 | `speech_correction.py` 使用 `asr-corrector` 检索候选，再检查完整编号、读音、词界与查询语境。原文已匹配登记井名时优先保留。逐位读数、字母、连接符和分支编号参与判断，比如「N B 幺零九零杠幺」可恢复成 `NB1090-1`。 |
+| 当轮井名补充 | 开始录音时，后端在 MQTT 已连接且能确定实时来源时读取报文的「井号」，经 `turn.open.current_well` 随录音轮次传入。井表外的本井可以参与比对。候选同音并列时仍保留歧义。 |
+| 追问与取数 | 对无法安全改写的候选，保留原片段并随 `well_candidates` 提交。后端核对候选登记名及原文片段。涉及查询对象时先确认井名，旁及井名则交给 Agent 结合问题判断。实际取数时，数据来源仍需核对记录归属。 |
+
+这部分依据香橙派 Pipecat 基准 `4cc20ff64` 及当时的工作区源码和项目说明整理。源码入口依次为 `deployments/snowwolf/pipeline.py`、`speech/transcription_correction.py`、`speech/speech_correction.py`、`turns/voice_turns.py` 和 `turns/product_turn.py`，后端从 `tool_bridge.py` 的 `prepare_answer()` 进入查询。语音部分在本仓库以链路文档呈现。
 
 ## 问题会走哪条链路
 
