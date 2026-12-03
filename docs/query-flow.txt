@@ -76,6 +76,8 @@ realtime._run_text()          POST /internal/agent/prepare-turn
   -> 查对应日报 -> 核对井、日期、深度后读取密度字段
   -> 报告已核实结果，或说明哪一步缺数据
 
+带实际工具入参、返回字段和答复的 4500 米联调样例见 eisc-neighbor-density.txt。
+
 术语仍有歧义
   -> 读取字段参考 -> 可确认口径：查相应工具
   -> 仍不明确：说明未覆盖或请求确认
