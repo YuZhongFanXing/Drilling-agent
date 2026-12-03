@@ -2,7 +2,7 @@
 
 钻井语音 Agent 的业务查询源码摘录。网页文字与语音转写共用 backend 的查询入口，按井身份、时间和数据口径，在 MQTT 快照、EISC 井记录和知识库之间选择。仓库以源码阅读和链路说明为用途。完整运行需要原项目的 backend、Pipecat、MiMo Code 以及相应数据服务和配置。
 
-[TXT 查询总图与分支示例](docs/query-flow.txt) · [邻井密度三步查询联调样例](docs/eisc-neighbor-density.txt) · [语音术语与井名纠错 TXT 流程图](docs/asr-correction.txt)
+[TXT 查询总图与分支示例](docs/query-flow.txt) · [邻井密度三步查询联调样例](docs/eisc-neighbor-density.txt) · [语音术语与井名纠错 TXT 流程图](docs/asr-correction.txt) · [项目面试问答 100 题](docs/interview-qa.md)
 
 ## 语音识别后的术语与井名纠错
 
