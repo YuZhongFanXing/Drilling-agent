@@ -1,0 +1,8 @@
+{
+  "project": "modelscope/FunASR",
+  "repository": "https://github.com/modelscope/FunASR",
+  "commit": "1125860d49a7c0c3ce3675f7641374b1d403070e",
+  "upstream_path": "funasr/utils/postprocess_hotwords.py",
+  "license": "MIT; see LICENSE",
+  "local_changes": "None; optimized matcher lives in src/asr_corrector/backends/funasr_matcher.py."
+}

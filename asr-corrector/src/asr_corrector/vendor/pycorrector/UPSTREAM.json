@@ -1,0 +1,11 @@
+{
+  "project": "shibing624/pycorrector",
+  "repository": "https://github.com/shibing624/pycorrector",
+  "commit": "fc8aa56c336276fbd8cdd3a49eef505dc67b8a6e",
+  "license": "Apache-2.0; see LICENSE",
+  "source_subdirectory": "pycorrector",
+  "local_changes": [
+    "Minimal __init__.py shim exports only ProperCorrector so optional upstream model backends are not imported.",
+    "Upstream implementation files are unchanged."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "project": "HaujetZhao/asr-hotword",
+  "repository": "https://github.com/HaujetZhao/asr-hotword",
+  "commit": "7e282137e780ac4096cac537bef360235d2efe43",
+  "license": "MIT; see LICENSE",
+  "source_subdirectory": "hotword",
+  "local_changes": "None; project adapters live outside vendor."
+}
